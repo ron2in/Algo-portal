@@ -2,7 +2,7 @@
  * Service Worker для AlgoPortal (PWA + офлайн-работа на GitHub Pages).
  * Использует относительные пути ./ для корректной работы на подпути репозитория.
  */
-const CACHE_NAME = 'algoportal-v1';
+const CACHE_NAME = 'algoportal-v2';
 
 const PRECACHE_ASSETS = [
   './',
@@ -23,7 +23,9 @@ const PRECACHE_ASSETS = [
   './js/engines/stringEngine.js',
   './data/topicsIndex.js',
   './data/topics/arrays.js',
+  './data/topics/shortestPaths.js',
   './data/topics/graphs.js',
+  './data/topics/matchings.js',
   './data/topics/trees.js',
   './data/topics/dp.js',
   './data/topics/strings.js',

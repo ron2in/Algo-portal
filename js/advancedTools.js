@@ -577,11 +577,25 @@ export function renderDebugHuntView(container, escapeHtml) {
 // 2. Дерево решений «Какой алгоритм выбрать?» и Сравнительная матрица
 // ============================================================================
 const DECISION_TREE = {
+  shortestPaths: {
+    label: 'Кратчайшие пути',
+    questions: [
+      { label: 'Невзвешенный граф — найти кратчайшие пути от 1 вершины', algo: 'Поиск в ширину (BFS)', complexity: 'O(V + E)', topicId: 'bfs' },
+      { label: 'Взвешенный граф (веса ≥ 0) — от 1 вершины', algo: 'Алгоритм Дейкстры', complexity: 'O((V + E) log V)', topicId: 'dijkstra' },
+      { label: 'Есть отрицательные веса рёбер / поиск отрицательного цикла', algo: 'Алгоритм Форда–Беллмана', complexity: 'O(V · E)', topicId: 'bellman-ford' },
+      { label: 'Кратчайшие пути между ВСЕМИ парами вершин (V ≤ 500)', algo: 'Алгоритм Флойда–Уоршелла', complexity: 'O(V³)', topicId: 'floyd-warshall' }
+    ]
+  },
+  matchings: {
+    label: 'Паросочетания',
+    questions: [
+      { label: 'Максимальное паросочетание в невзвешенном двудольном графе', algo: 'Алгоритм Куна', complexity: 'O(V · E)', topicId: 'kuhn' },
+      { label: 'Оптимальное назначение N × N (минимальная стоимость)', algo: 'Венгерский алгоритм', complexity: 'O(N³)', topicId: 'assignment-hungarian' }
+    ]
+  },
   graphs: {
     label: 'Графы',
     questions: [
-      { label: 'Невзвешенный граф — найти кратчайшие пути от 1 вершины', algo: 'Поиск в ширину (BFS)', complexity: 'O(V + E)', topicId: 'bfs' },
-      { label: 'Взвешенный граф (веса ≥ 0) — кратчайшие пути', algo: 'Алгоритм Дейкстры', complexity: 'O((V + E) log V)', topicId: 'dijkstra' },
       { label: 'Поиск циклов или топологическая сортировка в DAG', algo: 'DFS (3 цвета)', complexity: 'O(V + E)', topicId: 'dfs' },
       { label: 'Минимальное остовное дерево (MST)', algo: 'Алгоритм Крускала + DSU', complexity: 'O(E log E)', topicId: 'kruskal' },
       { label: 'Мосты и точки сочленения', algo: 'Алгоритм Тарьяна (tin / fup)', complexity: 'O(V + E)', topicId: 'bridges-ap' },

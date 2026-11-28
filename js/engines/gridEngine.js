@@ -8,6 +8,7 @@ export function renderGridFrame(container, frame, options = {}) {
     grid = [],
     rowHeaders = [],
     colHeaders = [],
+    cornerLabel = 'i \\ w',
     currentCell = null,
     depCells = [],
     pathCells = [],
@@ -35,7 +36,7 @@ export function renderGridFrame(container, frame, options = {}) {
     const tr = document.createElement('tr');
     const corner = document.createElement('th');
     corner.className = 'dp-header-corner';
-    corner.textContent = 'i \\ w';
+    corner.textContent = cornerLabel;
     tr.appendChild(corner);
 
     colHeaders.forEach((ch) => {
